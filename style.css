@@ -62,12 +62,19 @@ h3 {
   line-height: 1.7;
 }
 
+/* ==========================================================================
+   CONFIGURAÇÃO DA IMAGEM DO CENÁRIO (Atualizado para preservar a proporção)
+   ========================================================================== */
 #imagem-sala {
+  display: block;
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  max-width: 100%;
+  height: auto;          /* Evita que a imagem fique esticada ou achatada */
+  object-fit: contain;   /* Exibe a imagem completa sem cortes drásticos */
+  background-color: #000000; /* Preenchimento de fundo caso a proporção mude */
   border-radius: 14px;
   border: 2px solid #374151;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 
 .topo-jogo {
@@ -159,14 +166,15 @@ button:hover {
   font-size: 1.1rem;
 }
 
+/* ==========================================================================
+   CONFIGURAÇÕES PARA DISPOSITIVOS MÓVEIS (RESPONSIVIDADE)
+   ========================================================================== */
 @media (max-width: 700px) {
   .container {
     padding: 18px;
   }
 
-  #imagem-sala {
-    height: 220px;
-  }
+  /* Removida a altura fixa antiga para que o 'height: auto' funcione perfeitamente */
 
   .topo-jogo {
     flex-direction: column;

@@ -2,7 +2,7 @@ const salas = [
   {
     nome: "Sala 1 - Painel de Acesso",
     historia: "Você desperta em um laboratório trancado. Um painel com discos, botões e símbolos controla a primeira porta. Para sair desta sala, será preciso descobrir quantas possibilidades cada mecanismo oferece.",
-    imagem: "img/sala1.jpg",
+    imagem: "sala1.png", 
     perguntas: [
       {
         enunciado: "Um painel possui 4 símbolos no primeiro disco e 3 símbolos no segundo. Quantas senhas diferentes podem ser formadas escolhendo 1 símbolo de cada disco?",
@@ -40,7 +40,7 @@ const salas = [
   {
     nome: "Sala 2 - Estante Secreta",
     historia: "A segunda sala contém livros, frascos e artefatos que precisam ser colocados em ordem. Aqui, a sequência correta faz toda a diferença para destravar a passagem.",
-    imagem: "img/sala2.jpg",
+    imagem: "sala2.png",
     perguntas: [
       {
         enunciado: "De quantas maneiras 3 livros diferentes podem ser organizados em uma estante?",
@@ -78,7 +78,7 @@ const salas = [
   {
     nome: "Sala 3 - Alavancas do Elevador",
     historia: "No centro da terceira sala há um elevador travado e um conjunto de alavancas numeradas. O visor informa que apenas algumas devem ser puxadas em sequência para ativar o mecanismo.",
-    imagem: "img/sala3.jpg",
+    imagem: "sala3.png",
     perguntas: [
       {
         enunciado: "Há 5 alavancas e você deve escolher e ordenar 3 delas para ativar o elevador. Quantas sequências diferentes podem ser formadas?",
@@ -116,7 +116,7 @@ const salas = [
   {
     nome: "Sala 4 - Antídoto",
     historia: "O ar da quarta sala começa a ficar tóxico. Sobre uma bancada existem frascos, cabos e cartões, mas apenas alguns devem ser escolhidos para montar o antídoto ou reparar o sistema. Aqui, o importante é o grupo escolhido, não a ordem.",
-    imagem: "img/sala4.jpg",
+    imagem: "sala4.png",
     perguntas: [
       {
         enunciado: "Sobre a mesa existem 6 frascos, e você precisa escolher 2 para preparar o antídoto. De quantas maneiras isso pode ser feito?",
@@ -154,7 +154,7 @@ const salas = [
   {
     nome: "Sala 5 - Código Final",
     historia: "Você chega à sala final. Um monitor exibe palavras e códigos com letras repetidas. Agora será necessário descobrir quantas reorganizações diferentes podem ser formadas para liberar a saída.",
-    imagem: "img/sala5.jpg",
+    imagem: "sala5.png",
     perguntas: [
       {
         enunciado: "Quantas sequências diferentes podem ser formadas com as letras da palavra ESCAPE, sabendo que a letra E aparece 2 vezes?",
@@ -191,23 +191,16 @@ const salas = [
 ];
 
 /* =========================
-   VARIÁVEIS DE CONTROLE
+    VARIÁVEIS DE CONTROLE
 ========================= */
 let indiceSalaAtual = 0;
 let perguntaAtual = null;
-
 let pontuacao = 0;
 let tentativas = 0;
-
-/*
-  Para cada sala, guardaremos quais perguntas ainda estão disponíveis.
-  Exemplo:
-  perguntasDisponiveisPorSala[0] = [0,1,2,3,4]
-*/
 let perguntasDisponiveisPorSala = [];
 
 /* =========================
-   ELEMENTOS DO HTML
+    ELEMENTOS DO HTML
 ========================= */
 const telaInicial = document.getElementById("tela-inicial");
 const telaJogo = document.getElementById("tela-jogo");
@@ -222,7 +215,7 @@ const btnReiniciar = document.getElementById("btn-reiniciar");
 const tituloSala = document.getElementById("titulo-sala");
 const progresso = document.getElementById("progresso");
 const pontuacaoSpan = document.getElementById("pontuacao");
-const tentativasSpan = document.getElementById("tentativas");
+const tentativesSpan = document.getElementById("tentativas");
 
 const imagemSala = document.getElementById("imagem-sala");
 const historia = document.getElementById("historia");
@@ -237,40 +230,37 @@ const pontuacaoFinal = document.getElementById("pontuacao-final");
 const tentativasFinais = document.getElementById("tentativas-finais");
 
 /* =========================
-   FUNÇÕES AUXILIARES
+    FUNÇÕES AUXILIARES
 ========================= */
 
 function criarBancoDePerguntasDisponiveis() {
   perguntasDisponiveisPorSala = [];
-
   for (let i = 0; i < salas.length; i++) {
     const quantidadePerguntas = salas[i].perguntas.length;
     const indices = [];
-
     for (let j = 0; j < quantidadePerguntas; j++) {
       indices.push(j);
     }
-
     perguntasDisponiveisPorSala.push(indices);
   }
 }
 
 function atualizarPainel() {
-  pontuacaoSpan.textContent = pontuacao;
-  tentativasSpan.textContent = tentativas;
+  if (pontuacaoSpan) pontuacaoSpan.textContent = pontuacao;
+  if (tentativesSpan) tentativesSpan.textContent = tentativas;
 }
 
 function mostrarTela(nomeTela) {
-  telaInicial.classList.add("oculto");
-  telaJogo.classList.add("oculto");
-  telaTransicao.classList.add("oculto");
-  telaFinal.classList.add("oculto");
+  if (telaInicial) telaInicial.classList.add("oculto");
+  if (telaJogo) telaJogo.classList.add("oculto");
+  if (telaTransicao) telaTransicao.classList.add("oculto");
+  if (telaFinal) telaFinal.classList.add("oculto");
 
-  nomeTela.classList.remove("oculto");
+  if (nomeTela) nomeTela.classList.remove("oculto");
 }
 
 /* =========================
-   LÓGICA PRINCIPAL
+    LÓGICA PRINCIPAL
 ========================= */
 
 function iniciarJogo() {
@@ -282,20 +272,22 @@ function iniciarJogo() {
   criarBancoDePerguntasDisponiveis();
   atualizarPainel();
   mostrarTela(telaJogo);
-
   carregarSala();
 }
 
 function carregarSala() {
   const salaAtual = salas[indiceSalaAtual];
 
-  tituloSala.textContent = salaAtual.nome;
-  progresso.textContent = `Sala ${indiceSalaAtual + 1} de ${salas.length}`;
-  historia.textContent = salaAtual.historia;
-  imagemSala.src = salaAtual.imagem;
-  imagemSala.alt = salaAtual.nome;
+  if (tituloSala) tituloSala.textContent = salaAtual.nome;
+  if (progresso) progresso.textContent = `Sala ${indiceSalaAtual + 1} de ${salas.length}`;
+  if (historia) historia.textContent = salaAtual.historia;
+  
+  if (imagemSala) {
+    imagemSala.src = salaAtual.imagem;
+    imagemSala.alt = salaAtual.nome;
+  }
 
-  feedback.textContent = "";
+  if (feedback) feedback.textContent = "";
 
   sortearPerguntaDaSala();
   mostrarPerguntaAtual();
@@ -304,7 +296,6 @@ function carregarSala() {
 function reabastecerSalaSeNecessario() {
   if (perguntasDisponiveisPorSala[indiceSalaAtual].length === 0) {
     const quantidadePerguntas = salas[indiceSalaAtual].perguntas.length;
-
     for (let i = 0; i < quantidadePerguntas; i++) {
       perguntasDisponiveisPorSala[indiceSalaAtual].push(i);
     }
@@ -325,12 +316,13 @@ function sortearPerguntaDaSala() {
 }
 
 function mostrarPerguntaAtual() {
+  if (!pergunta || !alternativasDiv) return;
+
   pergunta.textContent = perguntaAtual.enunciado;
   alternativasDiv.innerHTML = "";
 
   for (let i = 0; i < perguntaAtual.alternativas.length; i++) {
     const alternativaTexto = perguntaAtual.alternativas[i];
-
     const label = document.createElement("label");
     label.classList.add("alternativa");
 
@@ -338,7 +330,6 @@ function mostrarPerguntaAtual() {
       <input type="radio" name="resposta" value="${alternativaTexto}">
       <span>${alternativaTexto}</span>
     `;
-
     alternativasDiv.appendChild(label);
   }
 }
@@ -359,8 +350,10 @@ function verificarResposta() {
   const selecionada = document.querySelector('input[name="resposta"]:checked');
 
   if (!selecionada) {
-    feedback.textContent = "Selecione uma alternativa antes de continuar.";
-    feedback.style.color = "#f87171";
+    if (feedback) {
+      feedback.textContent = "Selecione uma alternativa antes de continuar.";
+      feedback.style.color = "#f87171";
+    }
     return;
   }
 
@@ -374,20 +367,28 @@ function verificarResposta() {
     pontuacao += 10;
     atualizarPainel();
 
-    mensagemTransicao.textContent = `Você resolveu o desafio da ${salas[indiceSalaAtual].nome} e desbloqueou a próxima porta.`;
-    explicacaoTransicao.textContent = perguntaAtual.explicacao;
+    if (mensagemTransicao) {
+      mensagemTransicao.textContent = `Você resolveu o desafio da ${salas[indiceSalaAtual].nome} e desbloqueou a próxima porta.`;
+    }
+    if (explicacaoTransicao) {
+      explicacaoTransicao.textContent = perguntaAtual.explicacao;
+    }
 
-    if (indiceSalaAtual === salas.length - 1) {
-      btnProximaSala.textContent = "Ver resultado final";
-    } else {
-      btnProximaSala.textContent = "Continuar para a próxima sala";
+    if (btnProximaSala) {
+      if (indiceSalaAtual === salas.length - 1) {
+        btnProximaSala.textContent = "Ver resultado final";
+      } else {
+        btnProximaSala.textContent = "Continuar para a próxima sala";
+      }
     }
 
     mostrarTela(telaTransicao);
 
   } else {
-    feedback.textContent = "Resposta incorreta! Um novo desafio da mesma sala apareceu.";
-    feedback.style.color = "#f87171";
+    if (feedback) {
+      feedback.textContent = "Resposta incorreta! Um novo desafio da mesma sala apareceu.";
+      feedback.style.color = "#f87171";
+    }
 
     removerPerguntaErradaDoBanco();
     sortearPerguntaDaSala();
@@ -407,15 +408,15 @@ function irParaProximaSala() {
 }
 
 function finalizarJogo() {
-  pontuacaoFinal.textContent = pontuacao;
-  tentativasFinais.textContent = tentativas;
+  if (pontuacaoFinal) pontuacaoFinal.textContent = pontuacao;
+  if (tentativasFinais) tentativasFinais.textContent = tentativas;
   mostrarTela(telaFinal);
 }
 
 /* =========================
-   EVENTOS
+    EVENTOS
 ========================= */
-btnIniciar.addEventListener("click", iniciarJogo);
-btnConfirmar.addEventListener("click", verificarResposta);
-btnProximaSala.addEventListener("click", irParaProximaSala);
-btnReiniciar.addEventListener("click", iniciarJogo);
+if (btnIniciar) btnIniciar.addEventListener("click", iniciarJogo);
+if (btnConfirmar) btnConfirmar.addEventListener("click", verificarResposta);
+if (btnProximaSala) btnProximaSala.addEventListener("click", irParaProximaSala);
+if (btnReiniciar) btnReiniciar.addEventListener("click", iniciarJogo);
