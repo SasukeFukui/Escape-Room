@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape Room Combinatório</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- TELA INICIAL -->
+    <section id="tela-inicial" class="tela">
+      <h1>Escape Room Combinatório</h1>
+      <p class="subtitulo">
+        Resolva desafios de Análise Combinatória para escapar de um laboratório secreto.
+      </p>
+
+      <div class="caixa">
+        <p>
+          Você está preso em um laboratório misterioso e precisa atravessar 5 salas para escapar.
+          Em cada sala, um mecanismo só será desbloqueado ao resolver corretamente um desafio de análise combinatória.
+        </p>
+        <p>
+          Cada sala possui um banco de perguntas. Se você errar, outro desafio da mesma sala aparecerá.
+          Você só avança quando acertar.
+        </p>
+      </div>
+
+      <button id="btn-iniciar">Iniciar fuga</button>
+    </section>
+
+    <!-- TELA DO JOGO -->
+    <section id="tela-jogo" class="tela oculto">
+      <div class="topo-jogo">
+        <div>
+          <h2 id="titulo-sala">Sala 1</h2>
+          <p id="progresso">Sala 1 de 5</p>
+        </div>
+
+        <div class="painel-status">
+          <p><strong>Pontuação:</strong> <span id="pontuacao">0</span></p>
+          <p><strong>Tentativas:</strong> <span id="tentativas">0</span></p>
+        </div>
+      </div>
+
+      <img id="imagem-sala" src="" alt="Imagem da sala">
+
+      <div class="caixa">
+        <p id="historia"></p>
+      </div>
+
+      <div class="caixa">
+        <h3>Desafio da sala</h3>
+        <p id="pergunta"></p>
+
+        <div id="alternativas" class="alternativas"></div>
+
+        <button id="btn-confirmar">Confirmar resposta</button>
+        <p id="feedback"></p>
+      </div>
+    </section>
+
+    <!-- TELA DE TRANSIÇÃO / ACERTO -->
+    <section id="tela-transicao" class="tela oculto">
+      <h2>Porta desbloqueada!</h2>
+
+      <div class="caixa">
+        <p id="mensagem-transicao"></p>
+      </div>
+
+      <div class="caixa">
+        <h3>Explicação da resposta</h3>
+        <p id="explicacao-transicao"></p>
+      </div>
+
+      <button id="btn-proxima-sala">Continuar</button>
+    </section>
+
+    <!-- TELA FINAL -->
+    <section id="tela-final" class="tela oculto">
+      <h2>Você escapou do laboratório!</h2>
+      <p class="subtitulo">
+        Parabéns! Você superou todas as salas e resolveu os desafios de análise combinatória.
+      </p>
+
+      <div class="caixa resultado-final">
+        <p><strong>Pontuação final:</strong> <span id="pontuacao-final"></span></p>
+        <p><strong>Total de tentativas:</strong> <span id="tentativas-finais"></span></p>
+      </div>
+
+      <button id="btn-reiniciar">Jogar novamente</button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

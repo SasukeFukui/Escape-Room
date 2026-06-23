@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a, #111827);
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 980px;
+  background-color: rgba(0, 0, 0, 0.80);
+  border: 2px solid #10b981;
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.oculto {
+  display: none;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #34d399;
+}
+
+h3 {
+  color: #93c5fd;
+  margin-bottom: 12px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+.caixa {
+  background-color: rgba(17, 24, 39, 0.9);
+  border: 1px solid #374151;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.caixa p {
+  line-height: 1.7;
+}
+
+#imagem-sala {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid #374151;
+}
+
+.topo-jogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+#titulo-sala {
+  text-align: left;
+  color: #fbbf24;
+}
+
+#progresso {
+  color: #cbd5e1;
+  margin-top: 5px;
+}
+
+.painel-status {
+  background-color: rgba(17, 24, 39, 0.9);
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 12px 16px;
+  min-width: 180px;
+}
+
+.painel-status p {
+  margin: 4px 0;
+}
+
+.alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.alternativa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #111827;
+  border: 1px solid #374151;
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.alternativa:hover {
+  border-color: #10b981;
+  background-color: #1f2937;
+}
+
+.alternativa input {
+  transform: scale(1.15);
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 18px;
+  background-color: #10b981;
+  color: #052e26;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #34d399;
+}
+
+#feedback {
+  min-height: 28px;
+  font-weight: bold;
+  margin-top: 14px;
+}
+
+.resultado-final {
+  text-align: center;
+}
+
+.resultado-final p {
+  margin: 10px 0;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 18px;
+  }
+
+  #imagem-sala {
+    height: 220px;
+  }
+
+  .topo-jogo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #titulo-sala {
+    text-align: center;
+  }
+
+  .painel-status {
+    width: 100%;
+  }
+}
